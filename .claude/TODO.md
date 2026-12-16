@@ -1,0 +1,16 @@
+# TODO
+
+Finished items move to `DONE.md`. **[Luc]** needs a decision or measurement; **[Claude]** can be done from the repo.
+
+## Specification
+- [ ] **[Luc]** Choose target medium, depth and speed range (drives L-01 to L-03).
+- [ ] **[Luc]** Choose pulsed or continuous wave. The first paper covers pulsed only.
+- [ ] **[Claude]** Find or analyse a continuous-wave / analog demodulation design for comparison.
+
+## pic0rick feasibility
+- [ ] **[Claude]** Design coherent timing: one start event, integer clock dividers (L-07).
+- [ ] **[Claude]** Design multi-cycle bursts (4–10 periods) in the pulser PIO program.
+- [ ] **[Claude]** Prototype the per-echo reduction to range gates and count cycles on RP2350.
+- [ ] **[Luc]** Measure shot-to-shot jitter on a static reflector.
+- [ ] **[Luc]** Test the PSRAM add-on: achievable clock and write rate over the header.
+- [ ] **[Luc]** Check whether 10 bit leaves particle echoes visible under wall clutter (L-08).
