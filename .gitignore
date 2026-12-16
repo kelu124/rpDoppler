@@ -1,0 +1,7 @@
+# Copyrighted papers stay local; only our analysis in docs/papers/ is committed
+articles/*.pdf
+
+# Claude Code machine-local state
+.claude/settings.local.json
+.claude/*.lock
+__pycache__/
