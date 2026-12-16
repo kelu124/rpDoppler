@@ -5,7 +5,8 @@ articles  SessionStart / UserPromptSubmit: list PDFs in articles/ that have no
           note in docs/papers/, so Claude analyses them by default.
 stop      Stop: ask Claude to continue once if
           - a paper note is not cited in docs/LESSONS_LEARNED.md
-          - a paper note has no "## Transducer" section, or is not in docs/TRANSDUCERS.md
+          - a paper note has no "## Transducer" section, no centre frequency or
+            high-voltage source row, or is not in docs/TRANSDUCERS.md
           - the last commit has no note in .claude/commits/
           - major paths changed since README.md was last committed
             (a commit with a "README: no change" line is exempt)
@@ -56,6 +57,10 @@ def stop_problems():
         if not re.search(r"^## Transducer", note.read_text(), re.M):
             problems.append(f"docs/papers/{note.name} has no '## Transducer' section: add it, "
                             "or state there why it is not relevant.")
+        for row in ("Centre frequency", "High-voltage source"):
+            if not re.search(rf"^\| *{row}", note.read_text(), re.M):
+                problems.append(f"docs/papers/{note.name} has no '| {row} |' row: add it, "
+                                "with 'Not stated' if the paper is silent.")
         if note.name not in transducers:
             problems.append(f"docs/papers/{note.name} is not listed in docs/TRANSDUCERS.md: "
                             "log its piezos/transducers, or list it as having none.")
@@ -86,7 +91,8 @@ def main():
         if todo:
             print("New article(s) without an analysis: " + ", ".join(todo) +
                   ". By default, run the paper-analysis skill on them (including "
-                  "docs/LESSONS_LEARNED.md and the piezos/transducers in "
+                  "docs/LESSONS_LEARNED.md, and the piezos/transducers, centre "
+                  "frequency and high-voltage source in "
                   "docs/TRANSDUCERS.md), unless the user has asked otherwise.")
     elif mode == "stop":
         try:

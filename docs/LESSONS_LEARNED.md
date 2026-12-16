@@ -101,3 +101,85 @@ Compare the same volume with both methods, over several speeds. The IUP's −2.2
 with PIV, not accuracy: sound speed, alignment and beam width all contribute. Note the tested
 range too: 0.03–0.07 m/s says little about 2 m/s.
 Source: `2026-schierling-iup.md`, §4.1.3.
+
+### L-15 Beam angle: formula and sensitivity [paper + ours]
+When the beam is at angle `θ` to the flow: `v = c·fD / (2·fe·cos θ)`. An angle error costs
+`δv/v = tan θ · δθ`: about 3 % per degree at 60° and 6.5 % at 75°. Fix the angle mechanically, and
+stay well below 75°. If only relative change matters, a constant angle error cancels.
+Sources: `2022-water-velocity-cw.md`, Eq. 2; `2021-kenny-flopatch-cw.md` (5° off at 60° is about
+15 %); `2014-hf-multigate.md` (75° design).
+
+## Reducing data on the device
+
+### L-16 Demodulate, then sum over the gate [paper + ours]
+Multiply by sine and cosine at `fe`, then sum over each gate: one complex value per gate and shot.
+Make the gate a whole number of half carrier periods so the unwanted product cancels: `2·fe·R/fs`
+an integer, with `R` samples per gate. At 20 MHz and 2 MHz, 40 samples is 1.5 mm in water.
+The transcranial system does this for 100 gates in an FPGA; the neckband sums a single weighted
+gate. **No paper so far shows a microcontroller doing it**; that remains ours to prove.
+Sources: `2016-tcd-system.md`, §3.1; `2019-carotid-neckband.md`, §2.1.
+
+### L-17 Capture only the depth you need [ours]
+Samples scale with the window, not the maximum depth. A 10–30 mm window at 20 MHz is about 520
+samples, so 128 shots take 133 kB and fit in the RP2350's 520 kB without PSRAM. At 4 kHz that
+leaves about 72 cycles per sample per core, against 12 for the 0.6 m IUP case.
+**A shallow target is a far easier first demonstration.**
+Source: example window from `2019-carotid-neckband.md`.
+
+### L-18 Estimating speed from the spectrum [paper]
+Find the spectrum peak, then take the centroid over ±12 of 128 bins around it: 3.2 % variability
+against 6.8 % for the peak alone, usable down to −15 dB signal-to-noise (simulation). An
+alternative to the autocorrelation of L-11, at the cost of an FFT per gate.
+Source: `2020-ricci-freq-estimator.md`, Eq. 9, Table 1.
+
+## Power supplies
+
+### L-19 Lock switching converters to the pulse rate [paper + ours]
+A supply harmonic `f` inside the receive band shows up as false flow at `f mod fPR`, at every depth.
+Example: 4 MHz with a 142.86 µs pulse interval appears at 3080 Hz.
+Cure: an exact whole number of switching periods per pulse interval, `Fsw = K·fPR`. The noise then
+lands at zero Doppler, where the clutter filter removes it.
+**Spread spectrum alone does not cure it**; it also needs its modulation locked to the pulses.
+The converter must share the pulse clock: free-running parts drift too much [ours].
+The paper tested low-voltage regulators; applying this to the high-voltage source is ours.
+Source: `2019-ricci-smps-noise.md`, §5.1, Eqs. 18 and 21.
+
+## Continuous wave
+
+### L-20 Continuous or pulsed [ours]
+| | Continuous | Pulsed |
+|---|---|---|
+| Depth | None | Yes, by gate |
+| Speed limit | Audio sample rate only | L-02 |
+| High voltage | Not needed in the two designs that state it | 40–48 Vpp typical |
+| Elements | Two, isolated | One |
+| Data rate | Kilohertz | Megahertz before reduction |
+| Hard part | Leakage | Shot timing, memory |
+
+Sources: `2022-water-velocity-cw.md`, `2021-kenny-flopatch-cw.md`, `1991-jaffe-diy.md`,
+`2026-schierling-iup.md`.
+
+### L-21 One oscillator for transmitter and mixer [paper + ours]
+Leakage and still echoes then land at zero frequency and can be filtered out. High-pass
+**before** the main gain, so they do not use up the ADC's range.
+Sources: `2022-water-velocity-cw.md`, §2.1.1; `2021-kenny-flopatch-cw.md`, Fig. 3a.
+
+### L-22 Direction needs two channels [paper]
+A single mixer or envelope detector cannot tell towards from away. Two mixers fed 90° apart can.
+Sources: `2022-water-velocity-cw.md`, §2.1.1; seen as a limitation in `1991-jaffe-diy.md`.
+
+## Testing
+
+### L-23 Validation ladder [ours]
+Synthetic data in software → electrical injection into the receiver → acoustic injection → string
+phantom → flow phantom → real use. Injecting zero speed measures the timing floor of L-07. About
+10 scatterers per sample volume make a realistic synthetic echo [paper]. Injection does not test
+the pulser, the high voltage or recovery after the pulse.
+Sources: `2021-ricci-emulator.md`; string phantoms in `2021-kenny-flopatch-cw.md`,
+`2019-carotid-neckband.md`.
+
+### L-24 Building a transducer [paper + ours]
+Air behind the crystal sends energy forwards; a thin front layer of intermediate impedance
+improves transfer, ideally `√(Z1·Z2)`, about 6.7 MRayl from PZT to tissue. Air backing suits CW;
+pulsed work needs damping to keep the pulse short.
+Source: `1991-jaffe-diy.md`.

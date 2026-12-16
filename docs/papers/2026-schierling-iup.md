@@ -82,7 +82,8 @@ Sample path: ADC (32 MB/s) → FPGA FIFO → MCU (64 MB/s) → SDRAM → SD card
 |---|---|
 | Model | TR0210LH, Signal Processing S.A., used in both experiments |
 | Arrangement | One transducer, transmits and receives |
-| Centre frequency, bandwidth | 2 MHz, 50 % (about 1.5–2.5 MHz **[ours]**) |
+| Centre frequency | 2 MHz, 50 % bandwidth (about 1.5–2.5 MHz **[ours]**) |
+| High-voltage source | LT8582 dual DC-DC converter, ±32 V rails, fed from a 5.5 V supply; MD1213 + TC6320 pulser |
 | Drive | 46 Vpp, bursts of 4 or 10 periods |
 | Beam | 15 mm average −6 dB width in the compared region |
 | Element material, diameter, focus, impedance | Not stated. 12 mm is the *maximum* allowed in the sodium flange, not this part's size |
