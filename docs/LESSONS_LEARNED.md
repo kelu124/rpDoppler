@@ -132,6 +132,13 @@ against 6.8 % for the peak alone, usable down to −15 dB signal-to-noise (simul
 alternative to the autocorrelation of L-11, at the cost of an FFT per gate.
 Source: `2020-ricci-freq-estimator.md`, Eq. 9, Table 1.
 
+### L-25 Run the shot sequence on the board, not the host [paper + ours]
+TinyProbe switches between Doppler and imaging in 3.08 ± 0.02 ms when its own microcontroller does
+it, against 11.62 ± 7.32 ms from the PC. The variation matters as much as the delay. Load settings
+in advance and write only the registers that change. Interleaving other shots also interrupts the
+Doppler series: 75-shot blocks keep it active about 84 % of the time, 25-shot blocks 63 % [ours].
+Source: `2026-tinyprobe-live.md`, Table I, §II.
+
 ## Power supplies
 
 ### L-19 Lock switching converters to the pulse rate [paper + ours]

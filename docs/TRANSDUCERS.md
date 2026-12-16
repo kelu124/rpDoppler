@@ -19,7 +19,7 @@ details are in each note's "Transducer" section. "–" means the paper does not 
 
 ## Patterns
 
-- **Frequency:** 8 of these 11 entries sit at 1–4 MHz.
+- **Frequency:** 9 of these 11 entries work at 1–4 MHz, counting burst frequency where the centre is not stated.
 - **High voltage:** where a pulsed design states its drive, it is 40–48 Vpp. pic0rick's ±24 V
   (48 Vpp) is in that range. The two CW designs that state their supply need none (5 V and 9 V).
 - **High-voltage source is poorly documented:** only one paper names its converter.
