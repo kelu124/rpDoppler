@@ -5,7 +5,7 @@ Finished items move to `DONE.md`. **[Luc]** needs a decision or measurement; **[
 ## Specification
 - [ ] **[Luc]** Choose target medium, depth and speed range (drives L-01 to L-03).
 - [ ] **[Luc]** Choose pulsed or continuous wave. Trade-offs in L-20.
-- [ ] **[Luc]** Download the remaining papers listed in `docs/LITERATURE.md`, first Ricci 2017 (industrial pipe flow).
+- [ ] **[Luc]** Download the remaining papers listed in `docs/LITERATURE.md`.
 - [ ] **[Claude]** Look up the TR0210LH datasheet: element diameter, focus, impedance.
 
 ## pic0rick feasibility

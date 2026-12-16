@@ -3,7 +3,7 @@
 An open-hardware ultrasound Doppler design to complement the
 [pic0rick](https://github.com/kelu124/pic0rick).
 
-**Status:** literature review, 16 sources analysed. No hardware yet, and the target medium, depth and speed are still open.
+**Status:** literature review, 17 sources analysed. No hardware yet, and the target medium, depth and speed are still open.
 
 ## Contents
 - [Paper analyses](docs/papers/README.md): how published devices were specified and built
@@ -14,7 +14,9 @@ An open-hardware ultrasound Doppler design to complement the
 ## Findings so far
 - **pic0rick's front end suits pulsed Doppler.** Its pulser, protection switch and receive amplifier
   are the same parts as in a [2026 pulsed recorder](docs/papers/2026-schierling-iup.md), and its
-  ±24 V drive is at the top of the range these designs use.
+  ±24 V drive is above most of these designs. The closest published match to our aim is an
+  [industrial pipe-flow profiler](docs/papers/2017-ricci-industrial-pipe.md), which shares the
+  receive amplifier and computes profiles on board, in an FPGA.
 - **What it lacks** is multi-cycle bursts, phase-coherent repeated shots, and a way to handle many
   echoes.
 - **Three ways to handle the echoes:** store them in PSRAM; reduce them to depth cells on the RP2350;

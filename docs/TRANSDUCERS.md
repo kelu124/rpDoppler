@@ -13,6 +13,7 @@ details are in each note's "Transducer" section. "–" means the paper does not 
 | 2.25 MHz | Two Vermon LA-2.25-32 arrays, 32 elements each | Pulsed, 16 transmit, 2 receive, steered 10° | TX7332 | – | Phantom | [2026-tinyprobe-live.md](papers/2026-tinyprobe-live.md) |
 | 2.25 MHz | Two PZT-5A plates, 12.7 × 6.4 × 0.8 mm, air-backed | CW, one transmits, one receives | 2N3904 tuned amplifier | None: 9 V battery | Gel, through 1/16 inch plastic | [1991-jaffe-diy.md](papers/1991-jaffe-diy.md) |
 | 2.5 MHz | Two unnamed single elements, one per side of the neck | Pulsed, each transmits and receives | 40 Vpp bipolar, 20 periods | In-house module from a 7.4 V battery; rails – | Neckband | [2019-carotid-neckband.md](papers/2019-carotid-neckband.md) |
+| – (2.5 MHz bursts) | Single element, clamped on | Pulsed, single or separate pair | 10–80 Vpp, linear H-bridge (LT1210) | No HV rail: step-up transformer from 30 Vpp | Outside a steel pipe | [2017-ricci-industrial-pipe.md](papers/2017-ricci-industrial-pipe.md) |
 | – (3.5 MHz bursts; 6 MHz in one caption) | Focused piston | Pulsed, single | – | – | Pipe | [2020-ricci-freq-estimator.md](papers/2020-ricci-freq-estimator.md) |
 | – (3.8 MHz bursts) | – | Pulsed, single | – | – | 30° to the pipe axis | [2019-ricci-smps-noise.md](papers/2019-ricci-smps-noise.md) |
 | 4 MHz | Two unnamed long elements, about 23 mm, unfocused | CW, one transmits, one receives | "Transmit amplifier" | – | Wedge, about 60° | [2021-kenny-flopatch-cw.md](papers/2021-kenny-flopatch-cw.md) |
@@ -26,12 +27,14 @@ details are in each note's "Transducer" section. "–" means the paper does not 
 
 - **Frequency:** most designs work at 1–5 MHz. Shallow vessels use about 8 MHz, very small ones 30 MHz
   and above.
-- **Pulsed drive varies widely:** 40–48 Vpp in three designs, 30 Vpp in one, 10 Vpp in one, and
+- **Pulsed drive varies widely:** up to 80 Vpp in one design, 40–48 Vpp in three, 30 Vpp in one, 10 Vpp in one, and
   logic buffers on 5.5 V in another. Low drive comes with long bursts or shallow targets.
-  pic0rick's ±24 V (48 Vpp) is at the top of this range.
+  pic0rick's ±24 V (48 Vpp) is
+  above most of these.
 - **CW:** the two designs that state their supply need no high voltage (5 V and 9 V). All four use
   separate transmit and receive elements.
-- **High-voltage source is poorly documented:** only the IUP names its converter.
+- **High-voltage source is poorly documented:** only the IUP names its converter. The
+  industrial profiler avoids one with a step-up transformer.
 
 ## Papers without one
 

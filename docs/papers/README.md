@@ -10,6 +10,7 @@ Papers still to obtain are in [LITERATURE.md](../LITERATURE.md).
 | Paper | Medium | Depth | Speed | Device |
 |---|---|---|---|---|
 | [Schierling 2026, IUP](2026-schierling-iup.md) | Water shown; liquid sodium intended | 0.61 m window shown; 1.00 m required | 0.03–0.07 m/s validated; 2.36 m/s required | FPGA + MCU raw recorder, 2 MHz |
+| [Ricci 2017, industrial pipe](2017-ricci-industrial-pipe.md) | Sludge in a steel pipe | 48 mm | about 3.6 m/s | Full profile on board in an FPGA, 45 Hz, 2.5 MHz, up to 80 Vpp |
 | [TinyProbe live modes 2026](2026-tinyprobe-live.md) | Flow phantom | 12 mm | 0.7 m/s set peak | 32-channel wearable, raw data over Wi-Fi, 2.25 MHz |
 | [Ricci 2020, frequency estimator](2020-ricci-freq-estimator.md) | Water with 10 µm spheres | 40 mm pipe | 0.5 m/s | Velocity estimate inside an FPGA, 3.5 MHz |
 | [Ricci 2019, supply noise](2019-ricci-smps-noise.md) | Water with plastic particles | 25.4 mm pipe | 0.4 m/s | Switching regulator synchronised to the pulses, 3.8 MHz |

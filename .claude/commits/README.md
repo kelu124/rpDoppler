@@ -2,6 +2,7 @@
 
 One note per commit, most recent first. `git log` has the hashes.
 
+- [2026-12-16 Ricci 2017, industrial pipe flow](2026-12-16-ricci-2017.md)
 - [2026-12-16 Five downloaded papers](2026-12-16-five-downloaded-papers.md)
 - [2026-12-16 Add the TinyProbe lesson](2026-12-16-tinyprobe-lesson.md)
 - [2026-12-16 Literature search and ten more sources](2026-12-16-literature-batch.md)

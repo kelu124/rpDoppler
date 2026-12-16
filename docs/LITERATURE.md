@@ -12,6 +12,7 @@ To add one: save the PDF in `articles/` (any name) and the hook asks for its ana
 | [Water velocity sensor 2022](papers/2022-water-velocity-cw.md), low cost, open hardware | CW | [DOI](https://doi.org/10.3390/s22197451), open |
 | [Kenny 2021](papers/2021-kenny-flopatch-cw.md), carotid patch | CW | [DOI](https://doi.org/10.1038/s41598-021-87116-y), open |
 | [Carotid neckband 2019](papers/2019-carotid-neckband.md), wireless wearable | Pulsed | [DOI](https://doi.org/10.3390/app9112202), open |
+| [Ricci 2017](papers/2017-ricci-industrial-pipe.md), velocity profiles in industrial pipes | Pulsed | [DOI](https://doi.org/10.1109/tie.2016.2645503), [open copy](https://flore.unifi.it/bitstream/2158/1069370/1/ALL_16_TIE-2133.pdf) |
 | [Ricci 2020](papers/2020-ricci-freq-estimator.md), Doppler frequency estimator in FPGA | Pulsed | [DOI](https://doi.org/10.3390/electronics9030456), open |
 | [Ricci 2019](papers/2019-ricci-smps-noise.md), switching-supply noise in Doppler | Pulsed | [DOI](https://doi.org/10.3390/electronics8040421), open |
 | [Ricci 2021](papers/2021-ricci-emulator.md), open-source Doppler signal emulator | Test tool | [DOI](https://doi.org/10.3390/mi12121549), open |
@@ -31,19 +32,18 @@ Opening the link in a normal browser should work. In order of usefulness here.
 
 | # | Paper | Why | Link |
 |---|---|---|---|
-| 1 | Ricci et al. 2017, FPGA-based system for in-line velocity profiles in industrial pipe flow | Complete pulsed Doppler board for fluids, closest to our aim | [repository copy](https://flore.unifi.it/bitstream/2158/1069370/1/ALL_16_TIE-2133.pdf) |
-| 2 | 2025, Stretchable wearable Doppler patch (preprint) | 5 MHz pulsed, transducer-focused | [bioRxiv](https://www.biorxiv.org/content/10.1101/2025.11.23.690069v1) |
+| 1 | 2025, Stretchable wearable Doppler patch (preprint) | 5 MHz pulsed, transducer-focused | [bioRxiv](https://www.biorxiv.org/content/10.1101/2025.11.23.690069v1) |
 
 ## To download: no free copy found
 
 | # | Paper | Why | Link |
 |---|---|---|---|
-| 3 | 2012, Smartphone-based portable pulsed-wave Doppler device | Compact, complete pulsed design; 84 citations | [DOI](https://doi.org/10.1109/tuffc.2012.2171) |
-| 4 | 2006, Continuous-wave bidirectional blood flow system | Low-cost CW with quadrature demodulation and direction | [DOI](https://doi.org/10.1016/j.ultras.2006.06.057) |
-| 5 | 2020, FPGA clock phase alignment for frame jitter reduction | Directly addresses L-07, shot timing | [DOI](https://doi.org/10.1007/978-3-030-37277-4_23) |
-| 6 | 2024, TinyProbe 32-channel wearable probe | Hardware behind the analysed TinyProbe paper; [design files are open](https://github.com/pulp-bio/TinyProbe) | [DOI](https://doi.org/10.1109/TUFFC.2024.3496474) |
-| 7 | 2024, Open-source programmable flow phantom for Doppler | For validating our device | [DOI](https://doi.org/10.1109/uffc-js60046.2024.10794004) |
-| 8 | Hirschi et al. 2025, IEEE IUS | Reference 11 of the analysed TinyProbe paper; details its data link. Access not checked | title and DOI in that paper |
+| 2 | 2012, Smartphone-based portable pulsed-wave Doppler device | Compact, complete pulsed design; 84 citations | [DOI](https://doi.org/10.1109/tuffc.2012.2171) |
+| 3 | 2006, Continuous-wave bidirectional blood flow system | Low-cost CW with quadrature demodulation and direction | [DOI](https://doi.org/10.1016/j.ultras.2006.06.057) |
+| 4 | 2020, FPGA clock phase alignment for frame jitter reduction | Directly addresses L-07, shot timing | [DOI](https://doi.org/10.1007/978-3-030-37277-4_23) |
+| 5 | 2024, TinyProbe 32-channel wearable probe | Hardware behind the analysed TinyProbe paper; [design files are open](https://github.com/pulp-bio/TinyProbe) | [DOI](https://doi.org/10.1109/TUFFC.2024.3496474) |
+| 6 | 2024, Open-source programmable flow phantom for Doppler | For validating our device | [DOI](https://doi.org/10.1109/uffc-js60046.2024.10794004) |
+| 7 | Hirschi et al. 2025, IEEE IUS | Reference 11 of the analysed TinyProbe paper; details its data link. Access not checked | title and DOI in that paper |
 
 ## Lower priority
 

@@ -72,6 +72,12 @@ crystals in a row and keep the one with the highest maximum frequency over a hea
 The multi-crystal version was only simulated.
 Sources: `2021-kenny-flopatch-cw.md`; `1999-awad-carotid-thesis.md`, §6.3.
 
+### L-36 If flow has one direction, use the whole range for it [ours]
+Reading negative Doppler shifts as fast positive ones doubles the limit of L-02, provided flow never
+reverses. The industrial profiler's 0–4.7 m/s axis suggests it does this; the paper does not say so.
+Needs both I and Q (L-22).
+Source: inferred from `2017-ricci-industrial-pipe.md`, Fig. 10.
+
 ## Sizing the electronics
 
 ### L-06 Data volume, not the analog chain, drives the architecture [paper + ours]
@@ -95,8 +101,9 @@ Source: `2026-schierling-iup.md`, §3.2 for the FPGA choice.
 Static reflections can dwarf particle echoes, and the filter that removes them runs after the ADC.
 Both must fit in its range. The IUP chose 16 bit to maximise dynamic range. Whether 10 bit is
 enough on pic0rick must be measured; averaging over samples and echoes recovers some noise margin,
-but never a clipped signal. Hu et al. used 12 bits and recommend 14 or 16 for digital demodulation.
-Sources: `2026-schierling-iup.md`, §3.1, §4.1.1; `2008-hu-hf-pw-fpga.md`, §III.
+but never a clipped signal. In a steel pipe, wall echoes were 30–40 dB above the fluid's. Hu et al. used 12 bits and recommend 14 or 16 for digital demodulation.
+Sources: `2026-schierling-iup.md`, §3.1, §4.1.1; `2008-hu-hf-pw-fpga.md`, §III;
+`2017-ricci-industrial-pipe.md`, §V.E.
 
 ### L-09 Process early to shrink data; keep raw to learn [paper + ours]
 The IUP stores raw data because experiments are costly to repeat and algorithms improve. Reducing
@@ -204,7 +211,19 @@ lands at zero Doppler, where the clutter filter removes it.
 **Spread spectrum alone does not cure it**; it also needs its modulation locked to the pulses.
 The converter must share the pulse clock: free-running parts drift too much [ours].
 The paper tested low-voltage regulators; applying this to the high-voltage source is ours.
-Source: `2019-ricci-smps-noise.md`, §5.1, Eqs. 18 and 21.
+A complete instrument confirms it: synchronising removed lines 12 dB above its noise floor.
+Sources: `2019-ricci-smps-noise.md`, §5.1, Eqs. 18 and 21; `2017-ricci-industrial-pipe.md`, Fig. 7.
+
+### L-34 A transformer can replace the high-voltage rail [paper + ours]
+A linear H-bridge at 30 Vpp into a step-up transformer gives up to 80 Vpp and matches the
+transducer's impedance, with no high-voltage converter to make noise. The cost is a linear power
+amplifier and a transformer chosen for the band [ours].
+Source: `2017-ricci-industrial-pipe.md`, §III.B.
+
+### L-35 Keep the receive phase quiet [paper]
+Echoes can be tens of µV. Disable the transmit amplifier and every unneeded part while receiving,
+shield the first amplifier, and regenerate its supply locally with linear regulators.
+Source: `2017-ricci-industrial-pipe.md`, §III.B.
 
 ## Continuous wave
 
@@ -213,7 +232,7 @@ Source: `2019-ricci-smps-noise.md`, §5.1, Eqs. 18 and 21.
 |---|---|---|
 | Depth | None | Yes, by gate |
 | Speed limit | Audio sample rate only | L-02 |
-| Drive | 5–9 V supplies in the two designs that state it | 5.5 V supply to 48 Vpp |
+| Drive | 5–9 V supplies in the two designs that state it | 5.5 V supply to 80 Vpp |
 | Elements | Two, isolated | One |
 | Data rate | Kilohertz | Megahertz before reduction |
 | Hard part | Leakage | Shot timing, memory |
