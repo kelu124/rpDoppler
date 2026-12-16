@@ -2,6 +2,7 @@
 
 One note per commit, most recent first. `git log` has the hashes.
 
+- [2026-12-16 Five downloaded papers](2026-12-16-five-downloaded-papers.md)
 - [2026-12-16 Add the TinyProbe lesson](2026-12-16-tinyprobe-lesson.md)
 - [2026-12-16 Literature search and ten more sources](2026-12-16-literature-batch.md)
 - [2026-12-16 Log transducers for every paper](2026-12-16-transducer-log.md)

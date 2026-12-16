@@ -18,6 +18,11 @@ To add one: save the PDF in `articles/` (any name) and the hook asks for its ana
 | [Transcranial Doppler 2016](papers/2016-tcd-system.md) | Pulsed | [DOI](https://doi.org/10.1515/aoa-2016-0074), open |
 | [HF multigate 2014](papers/2014-hf-multigate.md) | Pulsed | [DOI](https://doi.org/10.3390/s140813348), open |
 | [TinyProbe live modes 2026](papers/2026-tinyprobe-live.md), open-source wearable | Pulsed | [arXiv](https://arxiv.org/abs/2610.01602), open |
+| [Garcia Nocetti 2023](papers/2023-garcia-psoc-pw.md), PSoC blood flow detector | Pulsed | [DOI](https://doi.org/10.1145/3638569.3638579) |
+| [Dai 2021](papers/2021-dai-fetal-demod.md), fetal heart rate with windowed demodulation | Pulsed | [DOI](https://doi.org/10.1109/access.2021.3083476), open |
+| [Ricci 2008](papers/2008-ricci-embedded.md), embedded multigate processing | Pulsed | [DOI](https://doi.org/10.1155/2008/418235), open |
+| [Hu 2008](papers/2008-hu-hf-pw-fpga.md), 30 MHz Doppler in an FPGA | Pulsed | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2753517/) |
+| [Awad 1999](papers/1999-awad-carotid-thesis.md), wearable carotid sensor (MIT thesis) | CW | [MIT](https://dspace.mit.edu/handle/1721.1/50070) |
 | [Jaffe 1991](papers/1991-jaffe-diy.md), DIY Doppler stethoscope, *Radio-Electronics* | CW | Magazine scan supplied by Luc |
 
 ## To download: free, but the site blocks automated access
@@ -27,23 +32,18 @@ Opening the link in a normal browser should work. In order of usefulness here.
 | # | Paper | Why | Link |
 |---|---|---|---|
 | 1 | Ricci et al. 2017, FPGA-based system for in-line velocity profiles in industrial pipe flow | Complete pulsed Doppler board for fluids, closest to our aim | [repository copy](https://flore.unifi.it/bitstream/2158/1069370/1/ALL_16_TIE-2133.pdf) |
-| 2 | 2023, Pulsed-wave blood flow detector on a PSoC | Microcontroller-class pulsed Doppler, 8 MHz, external mixers | [ACM](https://dl.acm.org/doi/10.1145/3638569.3638579) |
-| 3 | Ricci et al. 2008, Embedded system for real-time processing of medical Doppler | FPGA demodulator plus DSP, multigate | [EURASIP](https://doi.org/10.1155/2008/418235) |
-| 4 | Hu et al. 2008, High-frequency pulsed-wave Doppler using FPGA | Fully digital demodulation chain | [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC2753517/) |
-| 5 | 2021, Fetal heart rate detection with windowed digital demodulation | Low-cost CPLD design with schematics | [IEEE Access](https://doi.org/10.1109/access.2021.3083476) |
-| 6 | 1999, Wearable Doppler sensor for the carotid (MIT thesis) | Theses usually give full schematics | [MIT](https://dspace.mit.edu/handle/1721.1/50070) (not tried automatically) |
-| 7 | 2025, Stretchable wearable Doppler patch (preprint) | 5 MHz pulsed, transducer-focused | [bioRxiv](https://www.biorxiv.org/content/10.1101/2025.11.23.690069v1) |
+| 2 | 2025, Stretchable wearable Doppler patch (preprint) | 5 MHz pulsed, transducer-focused | [bioRxiv](https://www.biorxiv.org/content/10.1101/2025.11.23.690069v1) |
 
 ## To download: no free copy found
 
 | # | Paper | Why | Link |
 |---|---|---|---|
-| 8 | 2012, Smartphone-based portable pulsed-wave Doppler device | Compact, complete pulsed design; 84 citations | [DOI](https://doi.org/10.1109/tuffc.2012.2171) |
-| 9 | 2006, Continuous-wave bidirectional blood flow system | Low-cost CW with quadrature demodulation and direction | [DOI](https://doi.org/10.1016/j.ultras.2006.06.057) |
-| 10 | 2020, FPGA clock phase alignment for frame jitter reduction | Directly addresses L-07, shot timing | [DOI](https://doi.org/10.1007/978-3-030-37277-4_23) |
-| 11 | 2024, TinyProbe 32-channel wearable probe | Hardware behind the analysed TinyProbe paper; [design files are open](https://github.com/pulp-bio/TinyProbe) | [DOI](https://doi.org/10.1109/TUFFC.2024.3496474) |
-| 12 | 2024, Open-source programmable flow phantom for Doppler | For validating our device | [DOI](https://doi.org/10.1109/uffc-js60046.2024.10794004) |
-| 13 | Hirschi et al. 2025, IEEE IUS | Reference 11 of the analysed TinyProbe paper; details its data link. Access not checked | title and DOI in that paper |
+| 3 | 2012, Smartphone-based portable pulsed-wave Doppler device | Compact, complete pulsed design; 84 citations | [DOI](https://doi.org/10.1109/tuffc.2012.2171) |
+| 4 | 2006, Continuous-wave bidirectional blood flow system | Low-cost CW with quadrature demodulation and direction | [DOI](https://doi.org/10.1016/j.ultras.2006.06.057) |
+| 5 | 2020, FPGA clock phase alignment for frame jitter reduction | Directly addresses L-07, shot timing | [DOI](https://doi.org/10.1007/978-3-030-37277-4_23) |
+| 6 | 2024, TinyProbe 32-channel wearable probe | Hardware behind the analysed TinyProbe paper; [design files are open](https://github.com/pulp-bio/TinyProbe) | [DOI](https://doi.org/10.1109/TUFFC.2024.3496474) |
+| 7 | 2024, Open-source programmable flow phantom for Doppler | For validating our device | [DOI](https://doi.org/10.1109/uffc-js60046.2024.10794004) |
+| 8 | Hirschi et al. 2025, IEEE IUS | Reference 11 of the analysed TinyProbe paper; details its data link. Access not checked | title and DOI in that paper |
 
 ## Lower priority
 

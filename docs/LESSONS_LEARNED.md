@@ -50,6 +50,28 @@ An intrusive probe disturbs the nearest flow (7 cm in the IUP's channel test). M
 wall avoids that but needs a stable couplant: gel with a seal, or grease when hot.
 Source: `2026-schierling-iup.md`, §3.4, §4.1.2, §4.2.1.
 
+### L-28 Small beams blur the Doppler shift [paper]
+Scatterers cross a narrow beam quickly, which spreads the spectrum by `Δf/f = c·tan θ / (2·D·fe)`,
+whatever their speed. Later processing cannot remove it. For 3 % at 8.1 MHz and 45°, `D ≥ 3.2 mm`.
+This can limit speed resolution before L-04 does [ours].
+Source: `1999-awad-carotid-thesis.md`, Eq. 4.11.
+
+### L-29 Keep the target inside the near field [paper + ours]
+The beam stays narrow up to about `D²·fe / (4·c)`. Use the distance along the beam, not the depth:
+at 45° a 17 mm deep wall is 24 mm away, needing `D ≥ 4.3 mm` at 8.1 MHz [ours].
+Source: `1999-awad-carotid-thesis.md`, Eq. 4.12.
+
+### L-30 Frequency choice for blood [paper]
+Rule of thumb: `fe [MHz] ≈ 90 / tissue depth [mm]`, balancing weak scattering at low frequency
+against absorption at high. L-02 still caps it. The thesis says the rule reads low.
+Source: `1999-awad-carotid-thesis.md`, Eq. 4.3.
+
+### L-31 Aiming without an operator [paper]
+Either make the beam 3–4 times wider than the vessel, at the cost of signal, or place several
+crystals in a row and keep the one with the highest maximum frequency over a heartbeat.
+The multi-crystal version was only simulated.
+Sources: `2021-kenny-flopatch-cw.md`; `1999-awad-carotid-thesis.md`, §6.3.
+
 ## Sizing the electronics
 
 ### L-06 Data volume, not the analog chain, drives the architecture [paper + ours]
@@ -73,8 +95,8 @@ Source: `2026-schierling-iup.md`, §3.2 for the FPGA choice.
 Static reflections can dwarf particle echoes, and the filter that removes them runs after the ADC.
 Both must fit in its range. The IUP chose 16 bit to maximise dynamic range. Whether 10 bit is
 enough on pic0rick must be measured; averaging over samples and echoes recovers some noise margin,
-but never a clipped signal.
-Source: `2026-schierling-iup.md`, §3.1, §4.1.1.
+but never a clipped signal. Hu et al. used 12 bits and recommend 14 or 16 for digital demodulation.
+Sources: `2026-schierling-iup.md`, §3.1, §4.1.1; `2008-hu-hf-pw-fpga.md`, §III.
 
 ### L-09 Process early to shrink data; keep raw to learn [paper + ours]
 The IUP stores raw data because experiments are costly to repeat and algorithms improve. Reducing
@@ -116,8 +138,17 @@ Multiply by sine and cosine at `fe`, then sum over each gate: one complex value 
 Make the gate a whole number of half carrier periods so the unwanted product cancels: `2·fe·R/fs`
 an integer, with `R` samples per gate. At 20 MHz and 2 MHz, 40 samples is 1.5 mm in water.
 The transcranial system does this for 100 gates in an FPGA; the neckband sums a single weighted
-gate. **No paper so far shows a microcontroller doing it**; that remains ours to prove.
-Sources: `2016-tcd-system.md`, §3.1; `2019-carotid-neckband.md`, §2.1.
+gate. 
+**Cheapest form [paper]:** merge window, mixer and low-pass into one stored table per channel, then
+`I = Σ x·zI`, `Q = Σ x·zQ`: two multiply-accumulates per sample. Weight the table: at 20 MHz and
+2 MHz, a plain 40-sample gate rejects the unwanted product by only 27 dB at ±0.25 MHz, a Hann
+window by 62 dB, at no extra cost once merged [ours].
+The IUP case would need 24 million multiply-accumulates/s against 12 cycles per sample per core.
+
+**No paper so far shows a microcontroller doing it**; that remains ours to prove. They use a CPLD
+or an FPGA.
+Sources: `2016-tcd-system.md`, §3.1; `2019-carotid-neckband.md`, §2.1; `2021-dai-fetal-demod.md`,
+Eqs. 2–6; `2008-ricci-embedded.md`, §2.2.
 
 ### L-17 Capture only the depth you need [ours]
 Samples scale with the window, not the maximum depth. A 10–30 mm window at 20 MHz is about 520
@@ -139,6 +170,30 @@ in advance and write only the registers that change. Interleaving other shots al
 Doppler series: 75-shot blocks keep it active about 84 % of the time, 25-shot blocks 63 % [ours].
 Source: `2026-tinyprobe-live.md`, Table I, §II.
 
+### L-26 Analog demodulation and gating avoids the fast ADC [paper + ours]
+Mix the echo with gated sine and cosine, low-pass, then digitise two audio channels. A PSoC does
+pulsed Doppler this way: no fast ADC, no large memory. The price is one depth at a time and extra
+analog parts. It is a third route for pic0rick beside PSRAM and on-chip reduction.
+Generate transmit burst, gate, sine and cosine from one counter chain so all are phase-locked.
+Source: `2023-garcia-psoc-pw.md`, Fig. 7, §3.
+
+### L-27 Sample at four times the carrier [paper + ours]
+Sine and cosine become 0, 1, 0, −1, so digital demodulation needs no multiplication [ours]. Hu et
+al. sample 30 MHz at 120 MHz. At pic0rick's 20 MHz ADC minimum this suits a 5 MHz carrier. For
+other carriers, use the gate rule in L-16.
+Source: `2008-hu-hf-pw-fpga.md`, §II–III.
+
+### L-32 Split the work by deadline [paper + ours]
+Whatever must finish within each pulse interval goes to deterministic hardware (FPGA and DMA in the
+paper; PIO and DMA for us). Display-rate work goes to the processor. Data arrives by shot but is
+used by depth, so store it as `buffer[gate][shot]` directly [ours].
+Source: `2008-ricci-embedded.md`, §2.
+
+### L-33 Long bursts can replace voltage, if depth resolution is spare [paper + ours]
+The fetal detector works from 5.5 V with 40-period bursts at 1 MHz, which blur depth over 31 mm.
+That suits one large moving target, not a flow profile (L-05).
+Source: `2021-dai-fetal-demod.md`.
+
 ## Power supplies
 
 ### L-19 Lock switching converters to the pulse rate [paper + ours]
@@ -158,7 +213,7 @@ Source: `2019-ricci-smps-noise.md`, §5.1, Eqs. 18 and 21.
 |---|---|---|
 | Depth | None | Yes, by gate |
 | Speed limit | Audio sample rate only | L-02 |
-| High voltage | Not needed in the two designs that state it | 40–48 Vpp typical |
+| Drive | 5–9 V supplies in the two designs that state it | 5.5 V supply to 48 Vpp |
 | Elements | Two, isolated | One |
 | Data rate | Kilohertz | Megahertz before reduction |
 | Hard part | Leakage | Shot timing, memory |
@@ -173,7 +228,9 @@ Sources: `2022-water-velocity-cw.md`, §2.1.1; `2021-kenny-flopatch-cw.md`, Fig.
 
 ### L-22 Direction needs two channels [paper]
 A single mixer or envelope detector cannot tell towards from away. Two mixers fed 90° apart can.
-Sources: `2022-water-velocity-cw.md`, §2.1.1; seen as a limitation in `1991-jaffe-diy.md`.
+The fetal detector also uses both channels to avoid counting each heartbeat twice.
+Sources: `2022-water-velocity-cw.md`, §2.1.1; `2021-dai-fetal-demod.md`, §IV.B; seen as a limitation
+in `1991-jaffe-diy.md`.
 
 ## Testing
 
