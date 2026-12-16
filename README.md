@@ -8,6 +8,7 @@ An open-hardware ultrasound Doppler design to complement the
 ## Contents
 - [Paper analyses](docs/papers/README.md): how published devices were specified and built
 - [Lessons learned](docs/LESSONS_LEARNED.md): formulas and design rationale
+- [Transducers](docs/TRANSDUCERS.md): piezos and transducers used in each paper
 
 ## Findings so far
 From [Schierling et al. 2026](docs/papers/2026-schierling-iup.md), a pulsed-wave Doppler recorder:

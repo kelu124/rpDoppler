@@ -20,14 +20,19 @@ Goal: someone reading the note should learn how the device was engineered, and w
    - **Requirements**: each with the reason the paper gives.
    - **Hardware**: part by part (transmit, protection, receive, ADC, control, memory, storage,
      power, mechanics) with part numbers and reasons for the choice.
+   - **Transducer** (heading `## Transducer`, the hook checks it): for each piezo or transducer,
+     maker and model, element material and size, centre frequency, bandwidth, focus, number of
+     elements and transmit/receive arrangement, matching/backing, drive, beam width, mounting,
+     angle to the flow, coupling. If the paper has none, keep the heading and say so.
    - **Acquisition and processing**: settings, algorithm, where it runs.
    - **Performance**: figures, test conditions, shortfalls against the requirements.
    - **Checks**: recompute key numbers; list errors, gaps and untested claims.
    - **For pic0rick**: what transfers and what does not.
 4. Add or extend entries in `docs/LESSONS_LEARNED.md`, citing the note's file name.
    Extend an existing lesson rather than duplicating it.
-5. Add a row to the table in `docs/papers/README.md`.
-6. Update `README.md` and `.claude/TODO.md`, then commit with the log-commit skill.
+5. Add each transducer to `docs/TRANSDUCERS.md`. If none, list the note under "Papers without one".
+6. Add a row to the table in `docs/papers/README.md`.
+7. Update `README.md` and `.claude/TODO.md`, then commit with the log-commit skill.
 
 ## Rules
 - Mark what is not the paper's: **[ours]** for our calculation or inference. Unmarked means the

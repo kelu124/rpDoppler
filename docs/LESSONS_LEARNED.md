@@ -39,6 +39,17 @@ A longer burst gives more signal and a cleaner frequency but blurs depth. At 2 M
 4 periods is 1.5 mm and 10 periods is 3.7 mm. A gate shorter than the burst adds little.
 Source: settings from `2026-schierling-iup.md`, Tables 3–5.
 
+### L-13 The transducer must cover the frequency that L-02 demands [ours]
+Usable band is roughly `f0 ± f0·BW/2`. A 2 MHz, 50 % part covers about 1.5–2.5 MHz, so the IUP's
+transducer cannot reach the 331 kHz its full-scale target implies. Choose the transducer together
+with depth and speed, not afterwards; adjustable electronics do not widen its band.
+Source: `2026-schierling-iup.md`, Tables 1 and 3.
+
+### L-14 Coupling and mounting are part of the design [paper]
+An intrusive probe disturbs the nearest flow (7 cm in the IUP's channel test). Mounting outside the
+wall avoids that but needs a stable couplant: gel with a seal, or grease when hot.
+Source: `2026-schierling-iup.md`, §3.4, §4.1.2, §4.2.1.
+
 ## Sizing the electronics
 
 ### L-06 Data volume, not the analog chain, drives the architecture [paper + ours]

@@ -6,6 +6,7 @@ Finished items move to `DONE.md`. **[Luc]** needs a decision or measurement; **[
 - [ ] **[Luc]** Choose target medium, depth and speed range (drives L-01 to L-03).
 - [ ] **[Luc]** Choose pulsed or continuous wave. The first paper covers pulsed only.
 - [ ] **[Claude]** Find or analyse a continuous-wave / analog demodulation design for comparison.
+- [ ] **[Claude]** Look up the TR0210LH datasheet: element diameter, focus, impedance.
 
 ## pic0rick feasibility
 - [ ] **[Claude]** Design coherent timing: one start event, integer clock dividers (L-07).

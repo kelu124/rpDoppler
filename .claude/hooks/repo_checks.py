@@ -5,6 +5,7 @@ articles  SessionStart / UserPromptSubmit: list PDFs in articles/ that have no
           note in docs/papers/, so Claude analyses them by default.
 stop      Stop: ask Claude to continue once if
           - a paper note is not cited in docs/LESSONS_LEARNED.md
+          - a paper note has no "## Transducer" section, or is not in docs/TRANSDUCERS.md
           - the last commit has no note in .claude/commits/
           - major paths changed since README.md was last committed
             (a commit with a "README: no change" line is exempt)
@@ -19,6 +20,7 @@ from pathlib import Path
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2])
 PAPERS = ROOT / "docs/papers"
 LESSONS = ROOT / "docs/LESSONS_LEARNED.md"
+TRANSDUCERS = ROOT / "docs/TRANSDUCERS.md"
 MAJOR = ("CLAUDE.md", "docs/", "hardware/", "firmware/", "software/", "python/",
          ".claude/skills/", ".claude/hooks/")
 
@@ -49,7 +51,14 @@ def changed(commit):
 def stop_problems():
     problems = []
     lessons = LESSONS.read_text() if LESSONS.exists() else ""
+    transducers = TRANSDUCERS.read_text() if TRANSDUCERS.exists() else ""
     for note in notes():
+        if not re.search(r"^## Transducer", note.read_text(), re.M):
+            problems.append(f"docs/papers/{note.name} has no '## Transducer' section: add it, "
+                            "or state there why it is not relevant.")
+        if note.name not in transducers:
+            problems.append(f"docs/papers/{note.name} is not listed in docs/TRANSDUCERS.md: "
+                            "log its piezos/transducers, or list it as having none.")
         if note.name not in lessons:
             problems.append(f"docs/papers/{note.name} is not cited in "
                             "docs/LESSONS_LEARNED.md: log its formulas and rationale there.")
@@ -77,7 +86,8 @@ def main():
         if todo:
             print("New article(s) without an analysis: " + ", ".join(todo) +
                   ". By default, run the paper-analysis skill on them (including "
-                  "docs/LESSONS_LEARNED.md), unless the user has asked otherwise.")
+                  "docs/LESSONS_LEARNED.md and the piezos/transducers in "
+                  "docs/TRANSDUCERS.md), unless the user has asked otherwise.")
     elif mode == "stop":
         try:
             event = json.load(sys.stdin)

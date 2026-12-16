@@ -76,6 +76,26 @@ storage. SDRAM absorbs the SD card's uneven write speed.
 
 Sample path: ADC (32 MB/s) → FPGA FIFO → MCU (64 MB/s) → SDRAM → SD card (30 MB/s).
 
+## Transducer
+
+| Property | Value |
+|---|---|
+| Model | TR0210LH, Signal Processing S.A., used in both experiments |
+| Arrangement | One transducer, transmits and receives |
+| Centre frequency, bandwidth | 2 MHz, 50 % (about 1.5–2.5 MHz **[ours]**) |
+| Drive | 46 Vpp, bursts of 4 or 10 periods |
+| Beam | 15 mm average −6 dB width in the compared region |
+| Element material, diameter, focus, impedance | Not stated. 12 mm is the *maximum* allowed in the sodium flange, not this part's size |
+
+| Setup | Mounting | Coupling |
+|---|---|---|
+| Water channel | In the flow, pointing upstream; disturbs the first 7 cm | Direct to water **[ours: implied]** |
+| Water model | Outside the acrylic side wall, pointing radially, 3D-printed fixture | Ultrasound gel held by a rubber seal, through the wall |
+| Sodium (planned) | Inside a stainless steel adapter in the flange | Thermally stable grease to the adapter; steel surface specially treated |
+
+**[ours]** This transducer's band does not reach the frequencies that the required speeds call for
+at full depth (331 kHz in sodium, 882 kHz in the water model). Another transducer would be needed.
+
 ## Acquisition and processing
 
 | Setting | Water channel | Water model |
