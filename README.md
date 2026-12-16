@@ -1,3 +1,12 @@
+![GitHub last commit](https://img.shields.io/github/last-commit/kelu124/rpDoppler)
+
+[![Website: un0rick.cc](https://img.shields.io/badge/website-un0rick.cc-green.svg)](https://un0rick.cc)
+[![pic0rick documentation](https://img.shields.io/badge/documentation-pic0rick-green.svg)](https://un0rick.cc/pic0rick)
+[![Email: kelu@un0rick.cc](https://img.shields.io/badge/email-kelu%40un0rick.cc-informational.svg)](mailto:kelu@un0rick.cc)
+[![un0rick.cc Matrix](https://img.shields.io/badge/un0rick.cc-Matrix-black.svg?logo=matrix)](https://matrix.to/#/!dEbJSiragnEvzVBdUa:matrix.org?via=matrix.org)
+[![OSII Matrix](https://img.shields.io/badge/OSII-Matrix-black.svg?logo=matrix)](https://matrix.to/#/#osii-ultrasound:matrix.org)
+[![Tindie store](https://img.shields.io/badge/Tindie-store-17aeb9.svg)](https://www.tindie.com/stores/kelu124/)
+
 # rpDoppler
 
 An open-hardware ultrasound Doppler design to complement the

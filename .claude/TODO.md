@@ -3,6 +3,7 @@
 Finished items move to `DONE.md`. **[Luc]** needs a decision or measurement; **[Claude]** can be done from the repo.
 
 ## Specification
+- [ ] **[Luc]** Choose licences for this repo (pic0rick: TAPR OHL 1.0, GPL v3+, CC BY-SA 3.0), then add their badges.
 - [ ] **[Luc]** Choose target medium, depth and speed range (drives L-01 to L-03).
 - [ ] **[Luc]** Choose pulsed or continuous wave. Trade-offs in L-20.
 - [ ] **[Luc]** Download the remaining papers listed in `docs/LITERATURE.md`.
